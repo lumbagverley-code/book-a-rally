@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camp Easy Ride - Rally Lodging & Event Booking Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: '#130E09',
+                        pureblack: '#000000',
+                        gold: '#E0D28B',
+                        goldhover: '#cbbd76',
+                        rallyred: '#A11511',
+                        rallyreddark: '#7c0f0d',
+                        surface: '#1E1711',
+                        surfaceborder: '#33271C'
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #000000; color: #E0D28B; font-family: 'Outfit', sans-serif; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #130E09; }
+        ::-webkit-scrollbar-thumb { background: #33271C; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #E0D28B; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold selection:text-black">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-50 bg-charcoal/95 backdrop-blur border-b border-surfaceborder px-4 lg:px-8 py-4 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold to-rallyred flex items-center justify-center shadow-lg shadow-rallyred/20">
+                <i class="fa-solid fa-motorcycle text-black text-xl font-bold"></i>
+            </div>
+            <div>
+                <h1 class="text-lg font-bold tracking-wider uppercase text-white flex items-center gap-2">
+                    Camp Easy Ride <span class="text-xs px-2 py-0.5 rounded bg-rallyred/20 text-rallyred border border-rallyred/30">CMS 2.0</span>
+                </h1>
+                <p class="text-xs text-gold/70">Rally Lodging & Inventory Hub</p>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="hidden md:flex items-center space-x-1 bg-surface p-1 rounded-xl border border-surfaceborder">
+            <button onclick="switchView('frontend')" id="nav-frontend" class="px-4 py-2 rounded-lg text-sm font-medium transition-all bg-gold text-black shadow">
+                <i class="fa-solid fa-globe mr-2"></i> Frontend Guest Portal
+            </button>
+            <button onclick="switchView('cms')" id="nav-cms" class="px-4 py-2 rounded-lg text-sm font-medium transition-all text-gold/70 hover:text-gold hover:bg-surfaceborder/50">
+                <i class="fa-solid fa-gauge-high mr-2"></i> CMS Admin Dashboard
+            </button>
+        </nav>
+
+        <div class="flex items-center space-x-3">
+            <div class="hidden sm:flex flex-col text-right">
+                <span class="text-xs text-gold/70">Active Operator</span>
+                <span class="text-sm font-semibold text-white">Admin Master</span>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-surfaceborder border border-gold/30 flex items-center justify-center text-gold font-bold">
+                AM
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Bar -->
+    <div class="md:hidden flex items-center justify-around bg-surface border-b border-surfaceborder p-2">
+        <button onclick="switchView('frontend')" id="mob-nav-frontend" class="flex-1 py-2 text-center text-xs font-bold uppercase rounded bg-gold text-black">
+            <i class="fa-solid fa-globe mr-1"></i> Frontend
+        </button>
+        <button onclick="switchView('cms')" id="mob-nav-cms" class="flex-1 py-2 text-center text-xs font-bold uppercase rounded text-gold/70">
+            <i class="fa-solid fa-gauge-high mr-1"></i> CMS Admin
+        </button>
+    </div>
+
+    <!-- Main View Area -->
+    <main class="flex-1 flex flex-col">
+
+        <!-- ================= FRONTEND VIEW ================= -->
+        <div id="view-frontend" class="flex-1 flex flex-col">
+            <!-- Hero Section -->
+            <section class="relative py-20 lg:py-32 px-6 overflow-hidden bg-gradient-to-b from-charcoal via-pureblack to-pureblack border-b border-surfaceborder">
+                <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#E0D28B_1px,transparent_1px)] [background-size:24px_24px]"></div>
+                <div class="max-w-6xl mx-auto text-center relative z-10">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rallyred/20 text-rallyred border border-rallyred/30 text-xs font-bold uppercase tracking-widest mb-6">
+                        <i class="fa-solid fa-fire animate-pulse"></i> Ultimate Motorcycle Rally Hospitality
+                    </span>
+                    <h2 class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white uppercase tracking-tight mb-6">
+                        Ride Hard. <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold via-amber-200 to-rallyred">Camp Easy.</span>
+                    </h2>
+                    <p class="text-lg md:text-xl text-gold/80 max-w-3xl mx-auto mb-10 font-light">
+                        Secure your premium lodging packages, VIP camping amenities, and guaranteed spots for Sturgis, Roscoe's Chili Challenge, Ohio rallies, and beyond.
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <a href="#packages" class="px-8 py-4 rounded-xl bg-gold text-black font-bold uppercase tracking-wider hover:bg-goldhover transition shadow-lg shadow-gold/20 flex items-center gap-2">
+                            <i class="fa-solid fa-campground"></i> Explore Packages
+                        </a>
+                        <a href="#booking" class="px-8 py-4 rounded-xl bg-rallyred text-white font-bold uppercase tracking-wider hover:bg-rallyreddark transition shadow-lg shadow-rallyred/30 flex items-center gap-2">
+                            <i class="fa-solid fa-ticket"></i> Book Now
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Active Rallies Strip -->
+            <section class="py-10 px-6 bg-charcoal border-b border-surfaceborder">
+                <div class="max-w-6xl mx-auto">
+                    <h3 class="text-xs uppercase tracking-widest text-gold/60 font-semibold mb-6 text-center">Featured Rally Destinations & Live Inventory</h3>
+                    <div id="frontend-rally-cards" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Package Tiers Section -->
+            <section id="packages" class="py-20 px-6 max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-rallyred mb-3">Lodging Tiers</h3>
+                    <h2 class="text-3xl md:text-5xl font-extrabold text-white uppercase tracking-tight">Choose Your Rally Experience</h2>
+                    <p class="text-gold/70 mt-3 max-w-2xl mx-auto">From luxury air-conditioned yurts to quick-pitch express camping, we have the exact setup you need.</p>
+                </div>
+                <div id="frontend-package-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Dynamically populated -->
+                </div>
+            </section>
+
+            <!-- Interactive Booking Simulator -->
+            <section id="booking" class="py-20 px-6 bg-surface/50 border-t border-surfaceborder">
+                <div class="max-w-4xl mx-auto bg-surface border border-surfaceborder rounded-3xl p-8 md:p-12 shadow-2xl">
+                    <div class="text-center mb-10">
+                        <span class="text-rallyred font-bold text-xs uppercase tracking-widest">Instant Reservation</span>
+                        <h2 class="text-3xl font-extrabold text-white uppercase mt-1">Book Your Rally Spot</h2>
+                        <p class="text-gold/70 text-sm mt-1">Select your event, tier, and guest count to lock in your spot instantly.</p>
+                    </div>
+
+                    <form id="booking-form" onsubmit="handleBookingSubmission(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-gold mb-2">Select Rally Event</label>
+                                <select id="book-rally" class="w-full bg-charcoal border border-surfaceborder rounded-xl p-3 text-white focus:border-gold focus:outline-none">
+                                    <!-- Populated dynamically -->
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-gold mb-2">Select Package Tier</label>
+                                <select id="book-package" onchange="updateBookingSummary()" class="w-full bg-charcoal border border-surfaceborder rounded-xl p-3 text-white focus:border-gold focus:outline-none">
+                                    <!-- Populated dynamically -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-gold mb-2">Full Name</label>
+                                <input type="text" id="book-name" required placeholder="Wild Bill" class="w-full bg-charcoal border border-surfaceborder rounded-xl p-3 text-white focus:border-gold focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-gold mb-2">Email Address</label>
+                                <input type="email" id="book-email" required placeholder="bill@easyride.com" class="w-full bg-charcoal border border-surfaceborder rounded-xl p-3 text-white focus:border-gold focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-gold mb-2">Phone Number</label>
+                                <input type="text" id="book-phone" required placeholder="(555) 019-2834" class="w-full bg-charcoal border border-surfaceborder rounded-xl p-3 text-white focus:border-gold focus:outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Summary Box -->
+                        <div class="bg-charcoal border border-gold/30 rounded-2xl p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+                            <div>
+                                <span class="text-xs uppercase text-gold/60">Estimated Total Price</span>
+                                <div id="summary-price" class="text-3xl font-extrabold text-white mt-1">$699.00</div>
+                                <p id="summary-details" class="text-xs text-gold/80 mt-1">Old Yurt Town Package • Full Access</p>
+                            </div>
+                            <button type="submit" class="w-full md:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-gold to-amber-300 text-black font-extrabold uppercase tracking-wider hover:opacity-90 transition shadow-lg shadow-gold/20 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-lock"></i> Complete Booking
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= CMS ADMIN DASHBOARD VIEW ================= -->
+        <div id="view-cms" class="hidden flex-1 flex flex-col bg-pureblack">
+            <!-- CMS Header Stats -->
+            <div class="border-b border-surfaceborder bg-charcoal/50 px-6 py-8">
+                <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-extrabold text-white uppercase tracking-tight">CMS Admin Control Panel</h2>
+                        <p class="text-gold/70 text-sm">Real-time inventory management, booking orders, and package tier pricing.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="openNewRallyModal()" class="px-4 py-2.5 rounded-xl bg-gold text-black font-bold text-xs uppercase tracking-wider hover:bg-goldhover transition shadow flex items-center gap-2">
+                            <i class="fa-solid fa-plus"></i> Add New Rally
+                        </button>
+                        <button onclick="openNewPackageModal()" class="px-4 py-2.5 rounded-xl bg-surface border border-surfaceborder text-gold font-bold text-xs uppercase tracking-wider hover:bg-surfaceborder transition flex items-center gap-2">
+                            <i class="fa-solid fa-layer-group"></i> Manage Packages
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stat Cards -->
+                <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+                    <div class="bg-surface border border-surfaceborder rounded-2xl p-5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs uppercase text-gold/60 font-bold">Total Bookings</span>
+                            <div class="w-8 h-8 rounded-lg bg-gold/10 text-gold flex items-center justify-center"><i class="fa-solid fa-ticket"></i></div>
+                        </div>
+                        <div id="stat-total-bookings" class="text-3xl font-extrabold text-white mt-2">0</div>
+                        <span class="text-xs text-emerald-400 mt-1 inline-block"><i class="fa-solid fa-arrow-trend-up"></i> Live sync active</span>
+                    </div>
+                    <div class="bg-surface border border-surfaceborder rounded-2xl p-5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs uppercase text-gold/60 font-bold">Total Revenue</span>
+                            <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-dollar-sign"></i></div>
+                        </div>
+                        <div id="stat-total-revenue" class="text-3xl font-extrabold text-white mt-2">$0</div>
+                        <span class="text-xs text-emerald-400 mt-1 inline-block"><i class="fa-solid fa-shield-check"></i> Verified payments</span>
+                    </div>
+                    <div class="bg-surface border border-surfaceborder rounded-2xl p-5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs uppercase text-gold/60 font-bold">Active Rallies</span>
+                            <div class="w-8 h-8 rounded-lg bg-rallyred/10 text-rallyred flex items-center justify-center"><i class="fa-solid fa-calendar-days"></i></div>
+                        </div>
+                        <div id="stat-active-rallies" class="text-3xl font-extrabold text-white mt-2">0</div>
+                        <span class="text-xs text-gold/70 mt-1 inline-block">Configured in DB</span>
+                    </div>
+                    <div class="bg-surface border border-surfaceborder rounded-2xl p-5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs uppercase text-gold/60 font-bold">Available Spots</span>
+                            <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center"><i class="fa-solid fa-campground"></i></div>
+                        </div>
+                        <div id="stat-available-spots" class="text-3xl font-extrabold text-white mt-2">0</div>
+                        <span class="text-xs text-amber-400 mt-1 inline-block">Real-time pool count</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CMS Tabs Content -->
+            <div class="max-w-7xl mx-auto w-full px-6 py-8 flex-1">
+                <!-- Sub Navigation Tabs for CMS -->
+                <div class="flex items-center space-x-2 border-b border-surfaceborder pb-4 mb-6">
+                    <button onclick="switchCmsTab('bookings')" id="cms-tab-bookings-btn" class="px-4 py-2 rounded-xl text-sm font-bold bg-gold text-black transition">
+                        <i class="fa-solid fa-list-check mr-2"></i> Bookings & Orders
+                    </button>
+                    <button onclick="switchCmsTab('rallies')" id="cms-tab-rallies-btn" class="px-4 py-2 rounded-xl text-sm font-bold text-gold/70 hover:text-gold hover:bg-surface transition">
+                        <i class="fa-solid fa-motorcycle mr-2"></i> Events & SKUs
+                    </button>
+                    <button onclick="switchCmsTab('packages')" id="cms-tab-packages-btn" class="px-4 py-2 rounded-xl text-sm font-bold text-gold/70 hover:text-gold hover:bg-surface transition">
+                        <i class="fa-solid fa-tags mr-2"></i> Package Tiers & Pricing
+                    </button>
+                </div>
+
+                <!-- Bookings Table Panel -->
+                <div id="cms-panel-bookings" class="space-y-4">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-bold text-white uppercase tracking-wider">Recent Customer Bookings</h3>
+                        <span class="text-xs text-gold/60">Live WooCommerce DB State</span>
+                    </div>
+                    <div class="bg-surface border border-surfaceborder rounded-2xl overflow-hidden shadow-xl">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                               <thead>
+                                    <tr class="border-b border-surfaceborder text-xs uppercase text-gold/60 bg-charcoal">
+                                        <th class="p-4 font-bold">Booking ID</th>
+                                        <th class="p-4 font-bold">Customer</th>
+                                        <th class="p-4 font-bold">Rally Event</th>
+                                        <th class="p-4 font-bold">Package Tier</th>
+                                        <th class="p-4 font-bold">Total</th>
+                                        <th class="p-4 font-bold">Status</th>
+                                        <th class="p-4 font-bold text-right">Actions</th>
+                                    </tr>
+                               </thead>
+                               <tbody id="cms-bookings-tbody" class="divide-y divide-surfaceborder text-sm">
+                                   <!-- Dynamically populated -->
+                               </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rallies & SKUs Panel -->
+                <div id="cms-panel-rallies" class="hidden space-y-4">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-bold text-white uppercase tracking-wider">Rally Events & Slug Parameters</h3>
+                        <button onclick="openNewRallyModal()" class="px-3 py-1.5 rounded-lg bg-gold text-black text-xs font-bold uppercase"><i class="fa-solid fa-plus mr-1"></i> Add Rally</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="cms-rallies-grid">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <!-- Packages & Pricing Panel -->
+                <div id="cms-panel-packages" class="hidden space-y-4">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-bold text-white uppercase tracking-wider">Package Tiers & Base Pricing</h3>
+                        <button onclick="openNewPackageModal()" class="px-3 py-1.5 rounded-lg bg-gold text-black text-xs font-bold uppercase"><i class="fa-solid fa-plus mr-1"></i> Add Tier</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="cms-packages-grid">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal border-t border-surfaceborder py-8 px-6 text-center text-xs text-gold/60">
+        <p class="uppercase tracking-widest font-semibold text-gold/80">Camp Easy Ride • Motorcycle Rally Lodging Platform</p>
+        <p class="mt-2">All rights reserved © 2026. Built with high-converting dark-theme aesthetics (#130E09, #E0D28B, #A11511).</p>
+    </footer>
+
+    <!-- MODAL: ADD / EDIT RALLY -->
+    <div id="rally-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-surface border border-surfaceborder w-full max-w-lg rounded-3xl p-6 md:p-8 shadow-2xl relative">
+            <button onclick="closeRallyModal()" class="absolute top-6 right-6 text-gold/60 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+            <h3 id="rally-modal-title" class="text-xl font-bold text-white uppercase tracking-wider mb-6">Add New Rally Event</h3>
+            <form onsubmit="saveRally(event)" class="space-y-4">
+                <input type="hidden" id="rally-edit-id">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gold mb-1">Rally Name</label>
+                    <input type="text" id="rally-name-input" required placeholder="Sturgis Motorcycle Rally" class="w-full bg-charcoal border border-surfaceborder rounded-xl p-3 text-white focus:border-gold focus:outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gold mb-1">URL Slug (?rally=)</label>
+                        <input type="text" id="rally-slug-input" required placeholder="sturgis" class="w-full bg-charcoal border border-surfaceborder rounded-xl p-3 text-white focus:border-gold focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gold mb-1">Date Range</label>
+                        <input type="text" id="rally-dates-input" required placeholder="Aug 2 - Aug 11, 2026" class="w-full bg-charcoal border border-surfaceborder rounded-xl p-3 text-white focus:border-gold focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gold mb-1">Location</label>
+                    <input type="text" id="rally-location-input" required placeholder="Sturgis, South Dakota" class="w-full bg-charcoal border border-surfaceborder rounded-xl p-3 text-white focus:border-gold focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gold mb-1">Image URL / Banner</label>
+                    <input type="text" id="rally-image-input" required placeholder="https://images.unsplash.com/photo-..." class="w-full bg-charcoal border border-surfaceborder rounded-xl p-3 text-white focus:border-gold focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gold mb-1">Total Available Inventory / Spots</label>
+                    <input type="number" id="rally-stock-input" required value="150" class="w-full bg-charcoal border border-surfaceborder rounded-xl p-3 text-white focus:border-gold focus:outline-none">
+                </div>
+                <div class="flex justify-end gap-3 pt-4">
+                    <button type="button" onclick="closeRallyModal()" class="px-5 py-2.5 rounded-xl bg-charcoal border border-surfaceborder text-gold font-bold text-xs uppercase">Cancel</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-gold text-black font-bold text-xs uppercase hover:bg-goldhover">Save Rally</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD / EDIT PACKAGE -->
+    <div id="package-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-surface border border-surfaceborder w-full max-w-lg rounded-3xl p-6 md:p-8 shadow-2xl relative">
+            <button onclick="closePackageModal()" class="absolute top-6 right-6 text-gold/60 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+            <h3 id="package-modal-title" class="text-xl font-bold text-white uppercase tracking-wider mb-6">Add Package Tier</h3>
+            <form onsubmit="savePackage(event)" class="space-y-4">
+                <input type="hidden" id="package-edit-id">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gold mb-1">Package Name</label>
+                    <input type="text" id="pkg-name-input" required placeholder="Old Yurt Town" class="w-full bg-charcoal border border-surfaceborder rounded-xl p-3 text-white focus:border-gold focus:outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gold mb-1">Base Price ($)</label>
+                        <input type="number" id="pkg-price-input" required step="0.01" placeholder="699.00" class="w-full bg-charcoal border border-surfaceborder rounded-xl p-3 text-white focus:border-gold focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gold mb-1">Badge Color / Tag</label>
+                        <input type="text" id="pkg-badge-input" required placeholder="VIP Luxury" class="w-full bg-charcoal border border-surfaceborder rounded-xl p-3 text-white focus:border-gold focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gold mb-1">Description & Amenities</label>
+                    <textarea id="pkg-desc-input" rows="3" required placeholder="Air-conditioned luxury yurt with plush queen bed..." class="w-full bg-charcoal border border-surfaceborder rounded-xl p-3 text-white focus:border-gold focus:outline-none"></textarea>
+                </div>
+                <div class="flex justify-end gap-3 pt-4">
+                    <button type="button" onclick="closePackageModal()" class="px-5 py-2.5 rounded-xl bg-charcoal border border-surfaceborder text-gold font-bold text-xs uppercase">Cancel</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-gold text-black font-bold text-xs uppercase hover:bg-goldhover">Save Package</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-surface border border-gold/40 text-white px-6 py-4 rounded-2xl shadow-2xl transform translate-y-32 opacity-0 transition-all duration-300 flex items-center gap-3">
+        <div id="toast-icon" class="w-8 h-8 rounded-xl bg-gold/20 text-gold flex items-center justify-center font-bold">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <div>
+            <h4 id="toast-title" class="text-sm font-bold">Success</h4>
+            <p id="toast-desc" class="text-xs text-gold/70">Action completed successfully.</p>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Initial Mock Database State for Camp Easy Ride
+        let db = {
+            rallies: [
+                { id: 'rally-1', name: "Sturgis Motorcycle Rally", slug: "sturgis", dates: "Aug 2 - Aug 11, 2026", location: "Sturgis, South Dakota", image: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80", stock: 120 },
+                { id: 'rally-2', name: "Roscoe's Chili Challenge", slug: "roscoes", dates: "Sept 4 - Sept 7, 2026", location: "Owaneco, Illinois", image: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=800&q=80", stock: 85 },
+                { id: 'rally-3', name: "Biketoberfest Daytona", slug: "daytona", dates: "Oct 15 - Oct 18, 2026", location: "Daytona Beach, Florida", image: "https://images.unsplash.com/photo-1502747486595-655b57f884a1?auto=format&fit=crop&w=800&q=80", stock: 95 }
+            ],
+            packages: [
+                { id: 'pkg-1', name: "Old Yurt Town", price: 699, badge: "VIP Luxury", desc: "Air-conditioned luxury yurt with plush queen bed, power outlets, private VIP lounge access, and premium security." },
+                { id: 'pkg-2', name: "Party City", price: 499, badge: "Most Popular", desc: "Prime camping spot right next to the main entertainment stage, electricity hookup, and dedicated social pavilion." },
+                { id: 'pkg-3', name: "Back To Basics", price: 249, badge: "Classic Rider", desc: "Spacious shaded camping plot with clean hot showers, restrooms, and 24/7 security patrol." },
+                { id: 'pkg-4', name: "Camp Easy Ride Express", price: 199, badge: "Quick Pitch", desc: "Pre-pitched heavy-duty dome tent with sleeping pads. Arrive late, ride in, and sleep immediately." },
+                { id: 'pkg-5', name: "Playpass", price: 149, badge: "Day & Event Access", desc: "Full rally grounds admission, evening concerts, vendor village entry, and bike parking access." }
+            ],
+            bookings: [
+                { id: 'CER-8492', customer: 'Jax Teller', email: 'jax@samcro.com', phone: '(209) 555-0143', rally: 'Sturgis Motorcycle Rally', package: 'Old Yurt Town', total: 699, status: 'Confirmed' },
+                { id: 'CER-8491', customer: 'Chibs Telford', email: 'chibs@samcro.com', phone: '(209) 555-0188', rally: "Roscoe's Chili Challenge", package: 'Party City', total: 499, status: 'Confirmed' },
+                { id: 'CER-8490', customer: 'Opie Winston', email: 'opie@samcro.com', phone: '(209) 555-0199', rally: 'Biketoberfest Daytona', package: 'Back To Basics', total: 249, status: 'Pending' }
+            ]
+        };
+
+        // Initialize UI on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderFrontend();
+            renderCMS();
+        });
+
+        // Switch Views (Frontend vs CMS)
+        function switchView(viewName) {
+            const frontendEl = document.getElementById('view-frontend');
+            const cmsEl = document.getElementById('view-cms');
+            const navFrontend = document.getElementById('nav-frontend');
+            const navCms = document.getElementById('nav-cms');
+            const mobFrontend = document.getElementById('mob-nav-frontend');
+            const mobCms = document.getElementById('mob-nav-cms');
+
+            if (viewName === 'frontend') {
+                frontendEl.classList.remove('hidden');
+                cmsEl.classList.add('hidden');
+                navFrontend.className = "px-4 py-2 rounded-lg text-sm font-medium transition-all bg-gold text-black shadow";
+                navCms.className = "px-4 py-2 rounded-lg text-sm font-medium transition-all text-gold/70 hover:text-gold hover:bg-surfaceborder/50";
+                mobFrontend.className = "flex-1 py-2 text-center text-xs font-bold uppercase rounded bg-gold text-black";
+                mobCms.className = "flex-1 py-2 text-center text-xs font-bold uppercase rounded text-gold/70";
+            } else {
+                frontendEl.classList.add('hidden');
+                cmsEl.classList.remove('hidden');
+                navCms.className = "px-4 py-2 rounded-lg text-sm font-medium transition-all bg-gold text-black shadow";
+                navFrontend.className = "px-4 py-2 rounded-lg text-sm font-medium transition-all text-gold/70 hover:text-gold hover:bg-surfaceborder/50";
+                mobCms.className = "flex-1 py-2 text-center text-xs font-bold uppercase rounded bg-gold text-black";
+                mobFrontend.className = "flex-1 py-2 text-center text-xs font-bold uppercase rounded text-gold/70";
+                renderCMS();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Switch CMS Sub Tabs
+        function switchCmsTab(tabName) {
+            const bookingsPanel = document.getElementById('cms-panel-bookings');
+            const ralliesPanel = document.getElementById('cms-panel-rallies');
+            const packagesPanel = document.getElementById('cms-panel-packages');
+            const btnB = document.getElementById('cms-tab-bookings-btn');
+            const btnR = document.getElementById('cms-tab-rallies-btn');
+            const btnP = document.getElementById('cms-tab-packages-btn');
+
+            bookingsPanel.classList.add('hidden');
+            ralliesPanel.classList.add('hidden');
+            packagesPanel.classList.add('hidden');
+            btnB.className = "px-4 py-2 rounded-xl text-sm font-bold text-gold/70 hover:text-gold hover:bg-surface transition";
+            btnR.className = "px-4 py-2 rounded-xl text-sm font-bold text-gold/70 hover:text-gold hover:bg-surface transition";
+            btnP.className = "px-4 py-2 rounded-xl text-sm font-bold text-gold/70 hover:text-gold hover:bg-surface transition";
+
+            if (tabName === 'bookings') {
+                bookingsPanel.classList.remove('hidden');
+                btnB.className = "px-4 py-2 rounded-xl text-sm font-bold bg-gold text-black transition";
+            } else if (tabName === 'rallies') {
+                ralliesPanel.classList.remove('hidden');
+                btnR.className = "px-4 py-2 rounded-xl text-sm font-bold bg-gold text-black transition";
+            } else if (tabName === 'packages') {
+                packagesPanel.classList.remove('hidden');
+                btnP.className = "px-4 py-2 rounded-xl text-sm font-bold bg-gold text-black transition";
+            }
+        }
+
+        // Render Frontend
+        function renderFrontend() {
+            // Render Rally Cards in Hero strip
+            const rallyContainer = document.getElementById('frontend-rally-cards');
+            rallyContainer.innerHTML = db.rallies.map(r => `
+                <div class="bg-surface border border-surfaceborder rounded-2xl overflow-hidden shadow-lg group hover:border-gold/50 transition">
+                    <div class="h-40 overflow-hidden relative">
+                        <img src="${r.image}" alt="${r.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x400/1E1711/E0D28B?text=Rally+Image'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent"></div>
+                        <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-charcoal/90 text-gold text-xs font-bold border border-gold/30">
+                            <i class="fa-solid fa-map-pin mr-1 text-rallyred"></i> ${r.location}
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h4 class="text-white font-bold text-lg">${r.name}</h4>
+                        <p class="text-xs text-gold/70 mt-1"><i class="fa-regular fa-calendar mr-1"></i> ${r.dates}</p>
+                        <div class="mt-4 flex items-center justify-between pt-4 border-t border-surfaceborder text-xs">
+                            <span class="text-emerald-400 font-semibold"><i class="fa-solid fa-circle text-[8px] mr-1"></i> ${r.stock} spots available</span>
+                            <a href="#booking" onclick="selectRallyBooking('${r.name}')" class="text-gold font-bold hover:underline uppercase tracking-wider">Book Spot →</a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Render Package Cards
+            const pkgContainer = document.getElementById('frontend-package-cards');
+            pkgContainer.innerHTML = db.packages.map(p => `
+                <div class="bg-surface border border-surfaceborder rounded-3xl p-8 flex flex-col justify-between hover:border-gold/60 transition shadow-xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-rallyred text-white text-[10px] font-bold uppercase px-4 py-1.5 rounded-bl-2xl tracking-widest">
+                        ${p.badge}
+                    </div>
+                    <div>
+                        <h4 class="text-2xl font-extrabold text-white uppercase tracking-tight">${p.name}</h4>
+                        <div class="my-4 flex items-baseline">
+                            <span class="text-4xl font-black text-gold">$${p.price}</span>
+                            <span class="text-xs text-gold/60 ml-2 uppercase font-semibold">/ event stay</span>
+                        </div>
+                        <p class="text-gold/80 text-sm leading-relaxed">${p.desc}</p>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-surfaceborder">
+                        <a href="#booking" onclick="selectPackageBooking('${p.name}')" class="w-full py-3.5 rounded-xl bg-charcoal border border-gold/40 text-gold font-bold uppercase tracking-wider hover:bg-gold hover:text-black transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-ticket"></i> Select Tier
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+
+            // Populate Booking Select Dropdowns
+            const rallySelect = document.getElementById('book-rally');
+            rallySelect.innerHTML = db.rallies.map(r => `<option value="${r.name}">${r.name} (${r.dates})</option>`).join('');
+
+            const pkgSelect = document.getElementById('book-package');
+            pkgSelect.innerHTML = db.packages.map(p => `<option value="${p.name}" data-price="${p.price}">${p.name} - $${p.price}</option>`).join('');
+
+            updateBookingSummary();
+        }
+
+        // Update Booking Summary Calculator
+        function updateBookingSummary() {
+            const pkgSelect = document.getElementById('book-package');
+            const selectedOption = pkgSelect.options[pkgSelect.selectedIndex];
+            if (!selectedOption) return;
+
+            const price = parseFloat(selectedOption.getAttribute('data-price') || 0);
+            const pkgName = selectedOption.value;
+
+            document.getElementById('summary-price').innerText = `$${price.toFixed(2)}`;
+            document.getElementById('summary-details').innerText = `${pkgName} • Guaranteed Rally Lodging & Access`;
+        }
+
+        function selectRallyBooking(rallyName) {
+            const rallySelect = document.getElementById('book-rally');
+            rallySelect.value = rallyName;
+        }
+
+        function selectPackageBooking(pkgName) {
+            const pkgSelect = document.getElementById('book-package');
+            pkgSelect.value = pkgName;
+            updateBookingSummary();
+        }
+
+        // Handle Booking Form Submission
+        function handleBookingSubmission(e) {
+            e.preventDefault();
+            const rally = document.getElementById('book-rally').value;
+            const pkgSelect = document.getElementById('book-package');
+            const pkgName = pkgSelect.value;
+            const price = parseFloat(pkgSelect.options[pkgSelect.selectedIndex].getAttribute('data-price'));
+            const name = document.getElementById('book-name').value;
+            const email = document.getElementById('book-email').value;
+            const phone = document.getElementById('book-phone').value;
+
+            const newBooking = {
+                id: 'CER-' + Math.floor(1000 + Math.random() * 9000),
+                customer: name,
+                email: email,
+                phone: phone,
+                rally: rally,
+                package: pkgName,
+                total: price,
+                status: 'Confirmed'
+            };
+
+            db.bookings.unshift(newBooking);
+
+            // Deduct stock for the rally
+            const rObj = db.rallies.find(r => r.name === rally);
+            if (rObj && rObj.stock > 0) rObj.stock -= 1;
+
+            renderFrontend();
+            renderCMS();
+            showToast("Booking Successful!", `Order ${newBooking.id} confirmed for ${name}.`);
+            document.getElementById('booking-form').reset();
+            updateBookingSummary();
+        }
+
+        // Render CMS Dashboard
+        function renderCMS() {
+            // Stat calculations
+            const totalBookings = db.bookings.length;
+            const totalRevenue = db.bookings.reduce((acc, curr) => acc + curr.total, 0);
+            const activeRallies = db.rallies.length;
+            const totalSpots = db.rallies.reduce((acc, curr) => acc + curr.stock, 0);
+
+            document.getElementById('stat-total-bookings').innerText = totalBookings;
+            document.getElementById('stat-total-revenue').innerText = `$${totalRevenue.toLocaleString()}`;
+            document.getElementById('stat-active-rallies').innerText = activeRallies;
+            document.getElementById('stat-available-spots').innerText = totalSpots;
+
+            // Render Bookings Table
+            const bookingsTbody = document.getElementById('cms-bookings-tbody');
+            bookingsTbody.innerHTML = db.bookings.map(b => `
+                <tr class="hover:bg-surface/50 transition">
+                    <td class="p-4 font-mono text-gold font-bold">${b.id}</td>
+                    <td class="p-4">
+                        <div class="font-bold text-white">${b.customer}</div>
+                        <div class="text-xs text-gold/60">${b.email}</div>
+                    </td>
+                    <td class="p-4 text-gold/90">${b.rally}</td>
+                    <td class="p-4"><span class="px-2.5 py-1 rounded-lg bg-surfaceborder text-xs text-gold font-semibold">${b.package}</span></td>
+                    <td class="p-4 font-extrabold text-white">$${b.total}</td>
+                    <td class="p-4"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${b.status === 'Confirmed' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-amber-500/20 text-amber-400 border border-amber-500/30'}">${b.status}</span></td>
+                    <td class="p-4 text-right">
+                        <button onclick="deleteBooking('${b.id}')" class="w-8 h-8 rounded-lg bg-rallyred/20 text-rallyred hover:bg-rallyred hover:text-white transition"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+
+            // Render Rallies Grid in CMS
+            const ralliesGrid = document.getElementById('cms-rallies-grid');
+            ralliesGrid.innerHTML = db.rallies.map(r => `
+                <div class="bg-surface border border-surfaceborder rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs px-2 py-0.5 rounded bg-charcoal text-gold font-mono border border-surfaceborder">?rally=${r.slug}</span>
+                            <span class="text-xs text-emerald-400 font-semibold">${r.stock} spots left</span>
+                        </div>
+                        <h4 class="text-white font-bold text-lg">${r.name}</h4>
+                        <p class="text-xs text-gold/70 mt-1"><i class="fa-regular fa-calendar mr-1"></i> ${r.dates}</p>
+                        <p class="text-xs text-gold/60 mt-1"><i class="fa-solid fa-location-dot mr-1"></i> ${r.location}</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-surfaceborder flex items-center justify-between">
+                        <button onclick="editRally('${r.id}')" class="text-xs text-gold font-bold hover:underline"><i class="fa-solid fa-pen mr-1"></i> Edit Event</button>
+                        <button onclick="deleteRally('${r.id}')" class="text-xs text-rallyred font-bold hover:underline"><i class="fa-solid fa-trash mr-1"></i> Delete</button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Render Packages Grid in CMS
+            const packagesGrid = document.getElementById('cms-packages-grid');
+            packagesGrid.innerHTML = db.packages.map(p => `
+                <div class="bg-surface border border-surfaceborder rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs px-2 py-0.5 rounded bg-rallyred/20 text-rallyred font-bold">${p.badge}</span>
+                            <span class="text-xl font-black text-gold">$${p.price}</span>
+                        </div>
+                        <h4 class="text-white font-bold text-lg">${p.name}</h4>
+                        <p class="text-xs text-gold/70 mt-2 line-clamp-3">${p.desc}</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-surfaceborder flex items-center justify-between">
+                        <button onclick="editPackage('${p.id}')" class="text-xs text-gold font-bold hover:underline"><i class="fa-solid fa-pen mr-1"></i> Edit Tier</button>
+                        <button onclick="deletePackage('${p.id}')" class="text-xs text-rallyred font-bold hover:underline"><i class="fa-solid fa-trash mr-1"></i> Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Toast Notification System
+        function showToast(title, desc) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').innerText = title;
+            document.getElementById('toast-desc').innerText = desc;
+            toast.classList.remove('translate-y-32', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-32', 'opacity-0');
+            }, 3500);
+        }
+
+        // Rally Modal Management
+        function openNewRallyModal() {
+            document.getElementById('rally-modal-title').innerText = "Add New Rally Event";
+            document.getElementById('rally-edit-id').value = "";
+            document.getElementById('rally-name-input').value = "";
+            document.getElementById('rally-slug-input').value = "";
+            document.getElementById('rally-dates-input').value = "";
+            document.getElementById('rally-location-input').value = "";
+            document.getElementById('rally-image-input').value = "";
+            document.getElementById('rally-stock-input').value = "100";
+            document.getElementById('rally-modal').classList.remove('hidden');
+        }
+
+        function editRally(id) {
+            const r = db.rallies.find(item => item.id === id);
+            if (!r) return;
+            document.getElementById('rally-modal-title').innerText = "Edit Rally Event";
+            document.getElementById('rally-edit-id').value = r.id;
+            document.getElementById('rally-name-input').value = r.name;
+            document.getElementById('rally-slug-input').value = r.slug;
+            document.getElementById('rally-dates-input').value = r.dates;
+            document.getElementById('rally-location-input').value = r.location;
+            document.getElementById('rally-image-input').value = r.image;
+            document.getElementById('rally-stock-input').value = r.stock;
+            document.getElementById('rally-modal').classList.remove('hidden');
+        }
+
+        function closeRallyModal() {
+            document.getElementById('rally-modal').classList.add('hidden');
+        }
+
+        function saveRally(e) {
+            e.preventDefault();
+            const id = document.getElementById('rally-edit-id').value;
+            const name = document.getElementById('rally-name-input').value;
+            const slug = document.getElementById('rally-slug-input').value;
+            const dates = document.getElementById('rally-dates-input').value;
+            const location = document.getElementById('rally-location-input').value;
+            const image = document.getElementById('rally-image-input').value;
+            const stock = parseInt(document.getElementById('rally-stock-input').value);
+
+            if (id) {
+                const r = db.rallies.find(item => item.id === id);
+                if (r) {
+                    r.name = name;
+                    r.slug = slug;
+                    r.dates = dates;
+                    r.location = location;
+                    r.image = image;
+                    r.stock = stock;
+                }
+                showToast("Rally Updated", `${name} configuration saved.`);
+            } else {
+                const newR = {
+                    id: 'rally-' + Date.now(),
+                    name, slug, dates, location, image, stock
+                };
+                db.rallies.push(newR);
+                showToast("Rally Created", `${name} added to database.`);
+            }
+
+            closeRallyModal();
+            renderFrontend();
+            renderCMS();
+        }
+
+        function deleteRally(id) {
+            if (confirm("Are you sure you want to delete this rally event?")) {
+                db.rallies = db.rallies.filter(r => r.id !== id);
+                renderFrontend();
+                renderCMS();
+                showToast("Rally Deleted", "Event removed successfully.");
+            }
+        }
+
+        // Package Modal Management
+        function openNewPackageModal() {
+            document.getElementById('package-modal-title').innerText = "Add Package Tier";
+            document.getElementById('package-edit-id').value = "";
+            document.getElementById('pkg-name-input').value = "";
+            document.getElementById('pkg-price-input').value = "";
+            document.getElementById('pkg-badge-input').value = "";
+            document.getElementById('pkg-desc-input').value = "";
+            document.getElementById('package-modal').classList.remove('hidden');
+        }
+
+        function editPackage(id) {
+            const p = db.packages.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById('package-modal-title').innerText = "Edit Package Tier";
+            document.getElementById('package-edit-id').value = p.id;
+            document.getElementById('pkg-name-input').value = p.name;
+            document.getElementById('pkg-price-input').value = p.price;
+            document.getElementById('pkg-badge-input').value = p.badge;
+            document.getElementById('pkg-desc-input').value = p.desc;
+            document.getElementById('package-modal').classList.remove('hidden');
+        }
+
+        function closePackageModal() {
+            document.getElementById('package-modal').classList.add('hidden');
+        }
+
+        function savePackage(e) {
+            e.preventDefault();
+            const id = document.getElementById('package-edit-id').value;
+            const name = document.getElementById('pkg-name-input').value;
+            const price = parseFloat(document.getElementById('pkg-price-input').value);
+            const badge = document.getElementById('pkg-badge-input').value;
+            const desc = document.getElementById('pkg-desc-input').value;
+
+            if (id) {
+                const p = db.packages.find(item => item.id === id);
+                if (p) {
+                    p.name = name;
+                    p.price = price;
+                    p.badge = badge;
+                    p.desc = desc;
+                }
+                showToast("Package Updated", `${name} pricing saved.`);
+            } else {
+                const newP = {
+                    id: 'pkg-' + Date.now(),
+                    name, price, badge, desc
+                };
+                db.packages.push(newP);
+                showToast("Package Created", `${name} added successfully.`);
+            }
+
+            closePackageModal();
+            renderFrontend();
+            renderCMS();
+        }
+
+        function deletePackage(id) {
+            if (confirm("Are you sure you want to delete this package tier?")) {
+                db.packages = db.packages.filter(p => p.id !== id);
+                renderFrontend();
+                renderCMS();
+                showToast("Package Deleted", "Tier removed successfully.");
+            }
+        }
+
+        function deleteBooking(id) {
+            if (confirm("Are you sure you want to delete this customer booking order?")) {
+                db.bookings = db.bookings.filter(b => b.id !== id);
+                renderCMS();
+                showToast("Booking Removed", `Order ${id} deleted.`);
+            }
+        }
+    </script>
+</body>
+</html>
