@@ -41,13 +41,13 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <!-- Supabase Initialization Script -->
-    <script>
-      const SUPABASE_URL = 'https://tngzyahxqxjpbachuoti.supabase.co';
-      const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_WqX8ESyP3GfItJCfh9c1xQ_d638_obG';
+<script>
+  const SUPABASE_URL = 'https://tngzyahxqxjpbachuoti.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_WqX8ESyP3GfItJCfh9c1xQ_d638_obG';
 
-       const supabaseClient = window.supabase.createClient(https://tngzyahxqxjpbachuoti.supabase.co, sb_publishable_WqX8ESyP3GfItJCfh9c1xQ_d638_obG);
-      console.log("Supabase initialized successfully!");
-    </script>
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  console.log("Supabase initialized successfully!");
+</script>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-gold selection:text-black">
 
@@ -523,61 +523,61 @@
             }
         }
 
-        async function handleAuthSubmit(event) {
-            event.preventDefault();
-            const email = document.getElementById('auth-email').value.trim();
-            const password = document.getElementById('auth-password').value;
-            const msgDiv = document.getElementById('auth-message');
-            msgDiv.innerText = "Processing...";
-            msgDiv.className = "mt-4 text-center text-sm text-yellow-400";
+      async function handleAuthSubmit(event) {
+    event.preventDefault();
+    const email = document.getElementById('auth-email').value.trim();
+    const password = document.getElementById('auth-password').value;
+    const msgDiv = document.getElementById('auth-message');
+    msgDiv.innerText = "Processing...";
+    msgDiv.className = "mt-4 text-center text-sm text-yellow-400";
 
-            try {
-                if (isSignupMode) {
-                    const fullName = document.getElementById('full-name').value.trim();
-                    const role = document.getElementById('auth-role').value;
+    try {
+        if (isSignupMode) {
+            const fullName = document.getElementById('full-name').value.trim();
+            const role = document.getElementById('auth-role').value;
 
-                    const { data: authData, error: authError } = await supabase.auth.signUp({ email, password });
-                    if (authError) throw authError;
+            const { data: authData, error: authError } = await supabaseClient.auth.signUp({ email, password });
+            if (authError) throw authError;
 
-                    const userId = authData.user.id;
-                    const { error: profileError } = await supabase
-                        .from('profiles')
-                        .insert([{ id: userId, email, full_name: fullName, role }]);
+            const userId = authData.user.id;
+            const { error: profileError } = await supabaseClient
+                .from('profiles')
+                .insert([{ id: userId, email, full_name: fullName, role }]);
 
-                    if (profileError) throw profileError;
+            if (profileError) throw profileError;
 
-                    msgDiv.innerText = "Success! Check your email to confirm your account.";
-                    msgDiv.className = "mt-4 text-center text-sm text-green-400";
+            msgDiv.innerText = "Success! Check your email to confirm your account.";
+            msgDiv.className = "mt-4 text-center text-sm text-green-400";
+        } else {
+            const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+            if (error) throw error;
+
+            const { data: profile, error: profileError } = await supabaseClient
+                .from('profiles')
+                .select('role, full_name')
+                .eq('id', data.user.id)
+                .single();
+
+            if (profileError) throw profileError;
+
+            msgDiv.innerText = `Welcome back, ${profile.full_name || 'Rider'}! Redirecting...`;
+            msgDiv.className = "mt-4 text-center text-sm text-green-400";
+
+            setTimeout(() => {
+                closeAuthModal();
+                if (profile.role === 'partner') {
+                    switchView('cms');
                 } else {
-                    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-                    if (error) throw error;
-
-                    const { data: profile, error: profileError } = await supabase
-                        .from('profiles')
-                        .select('role, full_name')
-                        .eq('id', data.user.id)
-                        .single();
-
-                    if (profileError) throw profileError;
-
-                    msgDiv.innerText = `Welcome back, ${profile.full_name || 'Rider'}! Redirecting...`;
-                    msgDiv.className = "mt-4 text-center text-sm text-green-400";
-
-                    setTimeout(() => {
-                        closeAuthModal();
-                        if (profile.role === 'partner') {
-                            switchView('cms');
-                        } else {
-                            switchView('frontend');
-                        }
-                    }, 1000);
+                    switchView('frontend');
                 }
-            } catch (err) {
-                console.error(err);
-                msgDiv.innerText = "Error: " + err.message;
-                msgDiv.className = "mt-4 text-center text-sm text-red-500";
-            }
+            }, 1000);
         }
+    } catch (err) {
+        console.error(err);
+        msgDiv.innerText = "Error: " + err.message;
+        msgDiv.className = "mt-4 text-center text-sm text-red-500";
+    }
+}
 
         // Switch Views (Frontend vs CMS)
         function switchView(viewName) {
