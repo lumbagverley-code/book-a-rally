@@ -533,21 +533,20 @@
 
     try {
         if (isSignupMode) {
-            const fullName = document.getElementById('full-name').value.trim();
-            const role = document.getElementById('auth-role').value;
+           const fullName = document.getElementById('full-name').value.trim();
+const role = document.getElementById('auth-role').value;
 
-            const { data: authData, error: authError } = await supabaseClient.auth.signUp({ email, password });
-            if (authError) throw authError;
+const { data: authData, error: authError } = await supabaseClient.auth.signUp({
+  email,
+  password,
+  options: {
+    data: { full_name: fullName, role }
+  }
+});
+if (authError) throw authError;
 
-            const userId = authData.user.id;
-            const { error: profileError } = await supabaseClient
-                .from('profiles')
-                .insert([{ id: userId, email, full_name: fullName, role }]);
-
-            if (profileError) throw profileError;
-
-            msgDiv.innerText = "Success! Check your email to confirm your account.";
-            msgDiv.className = "mt-4 text-center text-sm text-green-400";
+msgDiv.innerText = "Success! Check your email to confirm your account.";
+msgDiv.className = "mt-4 text-center text-sm text-green-400";
         } else {
             const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
             if (error) throw error;
